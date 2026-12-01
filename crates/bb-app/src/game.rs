@@ -170,8 +170,7 @@ fn steam_candidates() -> Vec<PathBuf> {
     };
 
     let mut libraries = std::fs::read_to_string(steam_dir.join(r"steamapps\libraryfolders.vdf"))
-        .map(|vdf| steam::library_folders(&vdf))
-        .unwrap_or_default();
+        .map_or_default(|vdf| steam::library_folders(&vdf));
     if libraries.is_empty() {
         libraries.push(steam_dir);
     }

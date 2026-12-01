@@ -85,8 +85,7 @@ pub(super) fn steam_setup_done(window: &MainWindow, app: &RefCell<App>) {
         .borrow()
         .steam_setup
         .as_ref()
-        .map(|pending| pending.account.clone())
-        .unwrap_or_default();
+        .map_or_default(|pending| pending.account.clone());
     close_steam_setup(window, app);
     let messages = window.global::<Messages>();
     push_toast(

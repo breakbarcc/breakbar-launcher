@@ -80,8 +80,7 @@ pub(crate) fn start_account(
         let account = app.config.accounts.iter().find(|a| a.id == id).cloned();
         let companions = account
             .as_ref()
-            .map(|account| app.companions_of(account))
-            .unwrap_or_default();
+            .map_or_default(|account| app.companions_of(account));
         (
             app.config.gw2_path.clone(),
             account,

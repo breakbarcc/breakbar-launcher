@@ -270,8 +270,7 @@ pub(super) fn show_discord_path(window: &MainWindow, path: Option<&Path>) {
 }
 
 pub(super) fn display_path(path: Option<&Path>) -> String {
-    path.map(|path| path.display().to_string())
-        .unwrap_or_default()
+    path.map_or_default(|path| path.display().to_string())
 }
 
 /// Opens `url` in the default browser. Best-effort: a failure has nothing useful to tell the user.

@@ -42,8 +42,7 @@ pub(super) fn open_editor(window: &MainWindow, app: &RefCell<App>, id: Option<Ac
         id,
         companions: account
             .as_ref()
-            .map(|account| account.companions.clone())
-            .unwrap_or_default(),
+            .map_or_default(|account| account.companions.clone()),
     };
     let active = id
         .and_then(|id| row(window, id))
