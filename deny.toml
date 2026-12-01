@@ -10,6 +10,7 @@ targets = ["x86_64-pc-windows-msvc"]
 # Slint moves on. Remove an entry once the check no longer needs it.
 ignore = [
   { id = "RUSTSEC-2026-0441", reason = "pin-utils is unmaintained (std has `pin!` now), but it only comes in through Slint's spin_on; Slint 1.18.1 is the latest release and there is no fix to take" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained and has no safe upgrade, but it only comes in through Slint's i-slint-core; Slint 1.18.1 is the latest release and there is no fix to take" },
 ]
 
 [licenses]
