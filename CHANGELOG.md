@@ -6,6 +6,30 @@ All notable changes to Breakbar Launcher. The format follows
 
 Everything before 0.2.0 is in the git history and in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## [0.14.0] - 2026-12-01
+
+### Added
+
+- A Nexus section in Settings, off by default. With it turned on, Breakbar installs
+  [Nexus](https://raidcore.gg/gw2/nexus), the addon loader for Guild Wars 2 (`d3d11.dll` in the game
+  folder), and can remove it again after a confirmation. If another `d3d11.dll` is already there
+  (ArcDPS, for example), it is moved to `d3d11_chainload.dll` first, but only after you confirm. The
+  download is checked against the SHA-256 that GitHub publishes for it.
+- Breakbar checks for a new Nexus release (can be turned off) and shows a banner with an "Update"
+  button. Nothing is updated without your click, and not while a game client is running.
+- A "Reffect" button in the Nexus section that installs the Reffect addon into Nexus's addons
+  folder. Nexus keeps it up to date itself afterward.
+- Buttons now show a spinner while their action runs, which the Nexus install uses.
+
+### Fixed
+
+- The settings page had no space below its last section.
+
+### Changed
+
+- Updated the `url` library to 2.5.9, which fixes a stack overflow on specially crafted `blob:` URLs
+  (RUSTSEC-2026-0592). Breakbar only reaches it through Slint.
+
 ## [0.13.0] - 2026-10-02
 
 ### Added
