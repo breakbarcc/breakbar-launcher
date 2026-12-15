@@ -6,6 +6,16 @@ All notable changes to Breakbar Launcher. The format follows
 
 Everything before 0.2.0 is in the git history and in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## [0.14.1] - 2026-12-15
+
+### Changed
+
+- Updated the `serde_json` library to 1.0.157, which fixes three security advisories
+  (RUSTSEC-2026-0649, -0650 and -0659: a stack overflow on deeply nested input and two
+  deserialization flaws). Breakbar only reaches it through Slint's build tooling and does not parse
+  JSON from untrusted sources with it. Also moved `serde` and `pin-project-lite` to releases that
+  are no longer yanked. No change in behavior.
+
 ## [0.14.0] - 2026-12-01
 
 ### Added
